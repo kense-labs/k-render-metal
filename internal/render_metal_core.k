@@ -1,4 +1,4 @@
-namespace core;
+namespace render_metal_core;
 
 import std;
 

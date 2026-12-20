@@ -1,7 +1,7 @@
 namespace render_metal;
 
 import std;
-import .internal.core;
+import .internal.render_metal_core;
 
 struct MetalQueueSpec {
     apple_family:    i64  = 8,
@@ -38,6 +38,6 @@ fn make_queue(req: MetalQueueSpec&) -> MetalQueue {
         ok:                true,
         rc:                0,
         max_cmd_buffers:   req.max_cmd_buffers,
-        threadgroup_bytes: core::tier_threadgroup_mem(req.apple_family),
+        threadgroup_bytes: render_metal_core::tier_threadgroup_mem(req.apple_family),
     };
 }
