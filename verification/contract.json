@@ -1,0 +1,8 @@
+{
+  "scope": "纯 K Metal 命令队列与并发命令缓冲区预算管理器，校验 GPU 家族层级、队列缓冲上限(1..64)与设备丢失状态。",
+  "domain": "GPU 家族层级(0..9)、命令缓冲数(0..70)与设备失效标志共 24 组验证。",
+  "mutant": [
+    "    if req.max_cmd_buffers <= 0 || req.max_cmd_buffers > 64 {",
+    "    if req.max_cmd_buffers <= 0 || req.max_cmd_buffers > 128 {"
+  ]
+}
