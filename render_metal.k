@@ -16,7 +16,7 @@ struct MetalQueue {
     threadgroup_bytes: i64  = 0,
 }
 
-fn metal_diagnostic(rc: i64) -> const u8[:] {
+inline fn metal_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "metal_device_lost"; }
     if rc == 2 { return "unsupported_gpu_family"; }
@@ -24,7 +24,7 @@ fn metal_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_error";
 }
 
-fn make_queue(req: MetalQueueSpec&) -> MetalQueue {
+inline fn make_queue(req: MetalQueueSpec&) -> MetalQueue {
     if req.device_lost {
         return MetalQueue { ok: false, rc: 1, .. };
     }
